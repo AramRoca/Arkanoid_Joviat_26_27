@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class DeathZone : MonoBehaviour
 {
-
+    public GameManager gm;
     
 
      
@@ -24,6 +24,7 @@ public class DeathZone : MonoBehaviour
         if (other.gameObject.name == "Ball")
         {
             Ball b = other.gameObject.GetComponent<Ball>();
+            gm.lifeManager();
             b.Restart();
             
         }

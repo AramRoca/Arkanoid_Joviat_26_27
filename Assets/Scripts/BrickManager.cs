@@ -3,13 +3,16 @@ using UnityEngine;
 public class BrickManager : MonoBehaviour
 {
     public GameObject brickPrefab;
-
+    public GameObject gm;
+    private int counter = 0;
     [Min(1)] public int columns = 7;
     [Min(1)] public int rows = 3;
     [Min(0f)] public float spacing = 0.2f;
 
     private void Start()
     {
+        GameManager scriptGM = gm.GetComponent<GameManager>();
+
         if (brickPrefab == null)
         {
             Debug.LogError("Cal assignar el prefab del brick al BrickManager.", this);
@@ -42,7 +45,11 @@ public class BrickManager : MonoBehaviour
                     startX + column * stepX,
                     startY - row * stepY,
                     0f);
+                counter += 1;
+
             }
         }
+
+        scriptGM.bricksLeft(counter);
     }
 }

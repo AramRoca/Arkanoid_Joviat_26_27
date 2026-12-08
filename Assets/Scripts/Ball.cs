@@ -1,9 +1,9 @@
+using TMPro;
 using UnityEngine;
 
 public class Ball : MonoBehaviour
 {
     public GameObject lblMessage;
-    
     private bool showMessage = false;
     public float speed;
     private Vector3 startPos;
@@ -31,6 +31,7 @@ public class Ball : MonoBehaviour
             {
                 lblMessage.SetActive(false);
                 PushBall();
+                showMessage = false;
             }
         }
     }
@@ -41,6 +42,7 @@ public class Ball : MonoBehaviour
         transform.position = startPos;
         showMessage = true;
         lblMessage.SetActive(true);
+        
     }
 
 
